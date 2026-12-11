@@ -1,0 +1,42 @@
+<script src="react.development.js"></script>
+<script src="react-dom.development.js"></script>
+<script src="babel.js"></script>
+<style>
+  #box {
+    border: 1px solid red;
+    width: 100px;
+    height: 100px;
+    display: inline-block;
+  }
+</style>
+
+<div id="root"></div>
+
+<script type="text/babel">
+  const App = () => {
+    return (
+      <div>
+        <div>
+          <Box bn="1" bc="red"/>
+          <Box bn="2" bc="yellow"/>
+          <Box bn="3" bc="pink"/>
+        </div>
+        <div>
+          <Box bn="4" bc="orange" />
+          <Box bn="5" bc="red"/>
+          <Box bn="6" bc="red"/>
+        </div>
+        <div>
+          <Box bn="7" bc="purple"/>
+          <Box bn="8" bc="red"/>
+          <Box bn="9" bc="red"/>
+        </div>
+      </div>
+    );
+  };
+
+  const Box = ({bn,bc}) => {
+    return <div id="box">{bn}..{bc}</div>;
+  };
+  ReactDOM.render(<App />, document.getElementById("root"),()=>{alert("just to get the confirmation")});
+</script>
