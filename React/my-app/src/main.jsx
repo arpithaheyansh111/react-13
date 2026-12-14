@@ -1,10 +1,17 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+import {createRoot} from "react-dom/client"
+
+
+const root=createRoot(document.getElementById("root"))
+
+const Hellow =()=>{
+  return <div>Hellow component</div>
+}
+
+const App=()=>{
+  return <div>This is the first component<Hellow/></div>
+}
+
+root.render(<App/>)
+
+
