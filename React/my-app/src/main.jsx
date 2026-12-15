@@ -1,17 +1,11 @@
 
 import {createRoot} from "react-dom/client"
+import { App } from "./App"
 
 
 const root=createRoot(document.getElementById("root"))
 
-const Hellow =()=>{
-  return <div>Hellow component</div>
-}
+root.render(<App name="Sachin" age={30}/>)
 
-const App=()=>{
-  return <div>This is the first component<Hellow/></div>
-}
-
-root.render(<App/>)
 
 
