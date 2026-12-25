@@ -16,4 +16,4 @@ const name="Arpitha"
   );
 }
 
-export default Parent;
+export {Parent};
