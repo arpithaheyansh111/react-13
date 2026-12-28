@@ -5,7 +5,7 @@ import { App } from "./App"
 
 const root=createRoot(document.getElementById("root"))
 
-root.render(<App name="Sachin" age={30}/>)
+root.render(<App/>)
 
 
 
