@@ -1,4 +1,7 @@
 function Product({ product, onAdd }) {
+  const handleClick=(data)=>{
+    console.log("clicked",data)
+  }
   return (
     <div className="product-card">
       <div className="product-icon">
@@ -13,7 +16,7 @@ function Product({ product, onAdd }) {
 
       <button
         className="add-button"
-        onClick={() => onAdd(product)}
+        onClick={()=>handleClick(product)}
       >
         Add to Cart
       </button>

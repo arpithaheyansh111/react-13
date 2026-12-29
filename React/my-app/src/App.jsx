@@ -1,3 +1,4 @@
+import { ParentC } from "./components/CommunicationSiblings/ParentC"
 import n,{ Parent as Parent123 } from "./components/ctop/CtoP"
 import { ParentComponent } from "./components/ctop/PassDataFromCtoP"
 import { Players } from "./components/Players"
@@ -19,6 +20,7 @@ export const App=()=>{
     {/* <Counter/> */}
     {/* <ChangeName/> */}
     {/* <ShoppingCart/> */}
-    <EcommerceComp/>
+    {/* <EcommerceComp/> */}
+    <ParentC/>
   </div>
 }

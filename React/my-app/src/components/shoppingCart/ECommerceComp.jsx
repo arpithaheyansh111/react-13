@@ -82,13 +82,9 @@ function EcommerceComp() {
           <h2>Our Products</h2>
 
           <div className="products-grid">
-            {products.map(product => (
-              <Product
-                key={product.id}
-                product={product}
-                onAdd={addToCart}
-              />
-            ))}
+          {
+            products.map((product)=><Product product={product}/>)
+          }
           </div>
         </section>
 
