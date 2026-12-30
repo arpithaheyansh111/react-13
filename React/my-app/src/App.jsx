@@ -1,4 +1,5 @@
 import { ParentC } from "./components/CommunicationSiblings/ParentC"
+import { ShareData } from "./components/CommunicationSiblings/ShareDataBnSiblings/ShareData"
 import n,{ Parent as Parent123 } from "./components/ctop/CtoP"
 import { ParentComponent } from "./components/ctop/PassDataFromCtoP"
 import { Players } from "./components/Players"
@@ -20,7 +21,8 @@ export const App=()=>{
     {/* <Counter/> */}
     {/* <ChangeName/> */}
     {/* <ShoppingCart/> */}
-    {/* <EcommerceComp/> */}
-    <ParentC/>
+    <EcommerceComp/>
+    {/* <ParentC/> */}
+    {/* <ShareData/> */}
   </div>
 }

@@ -16,24 +16,26 @@ function EcommerceComp() {
 
   // Add product to cart
   function addToCart(selectedProduct) {
-    setCart(prevCart => {
-      const existingProduct = prevCart.find(
-        item => item.id === selectedProduct.id
-      );
+    console.log(selectedProduct,"selectedProduct")
+    // setCart(prevCart => {
+    //   const existingProduct = prevCart.find(
+    //     item => item.id === selectedProduct.id
+    //   );
 
-      if (existingProduct) {
-        return prevCart.map(item =>
-          item.id === selectedProduct.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
+    //   if (existingProduct) {
+    //     return prevCart.map(item =>
+    //       item.id === selectedProduct.id
+    //         ? { ...item, quantity: item.quantity + 1 }
+    //         : item
+    //     );
+    //   }
 
-      return [
-        ...prevCart,
-        { ...selectedProduct, quantity: 1 }
-      ];
-    });
+    //   return [
+    //     ...prevCart,
+    //     { ...selectedProduct, quantity: 1 }
+    //   ];
+    // });
+    setCart([...cart,selectedProduct])
   }
 
   // Increase or decrease quantity
@@ -83,7 +85,7 @@ function EcommerceComp() {
 
           <div className="products-grid">
           {
-            products.map((product)=><Product product={product}/>)
+            products.map((product)=><Product product={product} onAdd={addToCart}/>)
           }
           </div>
         </section>

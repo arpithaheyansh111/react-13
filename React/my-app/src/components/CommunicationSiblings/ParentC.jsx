@@ -5,7 +5,7 @@ import { PrintNameLoc } from "./PrintNameLoc"
 
 export const ParentC = () => {
   const [name,setName]=useState("")
-  const [loc,setLoc]=useState("")
+  const [loc,setLoc]=useState("")//setLoc("Mumbai")//loc="Mumbai"
   return (
     <div>
         <Name gN={setName}/>

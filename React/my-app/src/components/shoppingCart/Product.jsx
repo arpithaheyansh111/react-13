@@ -1,6 +1,6 @@
 function Product({ product, onAdd }) {
   const handleClick=(data)=>{
-    console.log("clicked",data)
+    onAdd(data)
   }
   return (
     <div className="product-card">
