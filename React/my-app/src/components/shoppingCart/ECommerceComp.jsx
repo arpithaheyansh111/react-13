@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Product from "./Product";
 import Cart from "./Cart";
-import "./stylesMain.css"
+import "./stylesMain.css";
 
 function EcommerceComp() {
   const [products] = useState([
@@ -9,74 +9,58 @@ function EcommerceComp() {
     { id: 2, name: "Washing Machine", price: 30000 },
     { id: 3, name: "Mobile", price: 80000 },
     { id: 4, name: "Tablet", price: 70000 },
-    { id: 5, name: "Earphones", price: 2000 }
+    { id: 5, name: "Earphones", price: 2000 },
   ]);
 
   const [cart, setCart] = useState([]);
 
   // Add product to cart
-  function addToCart(selectedProduct) {
-    console.log(selectedProduct,"selectedProduct")
-    // setCart(prevCart => {
-    //   const existingProduct = prevCart.find(
-    //     item => item.id === selectedProduct.id
-    //   );
-
-    //   if (existingProduct) {
-    //     return prevCart.map(item =>
-    //       item.id === selectedProduct.id
-    //         ? { ...item, quantity: item.quantity + 1 }
-    //         : item
-    //     );
-    //   }
-
-    //   return [
-    //     ...prevCart,
-    //     { ...selectedProduct, quantity: 1 }
-    //   ];
-    // });
-    setCart([...cart,selectedProduct])
-  }
+  const addToCart = (selectedProduct) => {
+    console.log(selectedProduct, "selectedProduct");
+    const isExist = cart.find((item) => item.id === selectedProduct.id);
+    if (isExist) {
+      setCart(
+        cart.map((item) =>
+          item.id === selectedProduct.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item,
+        ),
+      );
+    } else {
+      setCart([...cart, { ...selectedProduct, quantity: 1 }]);
+    }
+  };
 
   // Increase or decrease quantity
   function updateQuantity(id, value) {
-    setCart(prevCart =>
+    setCart((prevCart) =>
       prevCart
-        .map(item =>
-          item.id === id
-            ? { ...item, quantity: item.quantity + value }
-            : item
+        .map((item) =>
+          item.id === id ? { ...item, quantity: item.quantity + value } : item,
         )
-        .filter(item => item.quantity > 0)
+        .filter((item) => item.quantity > 0),
     );
   }
 
   // Remove product from cart
   function removeFromCart(id) {
-    setCart(prevCart =>
-      prevCart.filter(item => item.id !== id)
-    );
+    setCart((prevCart) => prevCart.filter((item) => item.id !== id));
   }
 
   // Calculate total number of items
-  const totalItems = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
+  const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
 
   // Calculate total price
   const totalPrice = cart.reduce(
     (total, item) => total + item.price * item.quantity,
-    0
+    0,
   );
 
   return (
-     <div className="app-container">
+    <div className="app-container">
       <header className="header">
         <h1>My Shopping Store</h1>
-        <span className="cart-badge">
-          Cart: {totalItems}
-        </span>
+        <span className="cart-badge">Cart: {totalItems}</span>
       </header>
 
       <div className="shopping-layout">
@@ -84,9 +68,9 @@ function EcommerceComp() {
           <h2>Our Products</h2>
 
           <div className="products-grid">
-          {
-            products.map((product)=><Product product={product} onAdd={addToCart}/>)
-          }
+            {products.map((product) => (
+              <Product product={product} onAdd={addToCart} />
+            ))}
           </div>
         </section>
 
